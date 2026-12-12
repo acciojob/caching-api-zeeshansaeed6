@@ -3,7 +3,7 @@ const resultsDiv = document.getElementById("results");
 
 const cache = new Map();
 const CACHE_DURATION = 60 * 1000; // 1 minute in milliseconds
-const API_URL = "https://opentdb.com/api.php?amount=3";
+const API_URL = "https://financialmarketdata.p.rapidapi.com";
 
 const fetchData = async () => {
   const cacheKey = API_URL;
@@ -28,8 +28,7 @@ const fetchData = async () => {
 };
 
 const displayData = (data) => {
-  const question = data.results[0].question;
-  resultsDiv.textContent = question;
+  resultsDiv.textContent = JSON.stringify(data);
 };
 
 fetchButton.addEventListener("click", async () => {
